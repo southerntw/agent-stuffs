@@ -14,3 +14,22 @@ When adding or changing a resource:
 - Host-provided packages (`@earendil-works/pi-*`, `typebox`) go in `peerDependencies` with `"*"`, never `dependencies`.
 - Keep LF line endings; some files contain scripts that run on remote Linux hosts.
 - Credit and keep the license of anything forked from another project.
+
+## Commits
+
+Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): summary`.
+
+- Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `style`, `revert`.
+- Scope: the resource or area touched, e.g. `remote-workspaces`, `skills`, `repo`. Omit it for repo-wide changes.
+- Summary: imperative mood, lowercase, no trailing period, at most 72 characters.
+- Body (optional): why the change was made, wrapped at 72 characters, after a blank line.
+- Breaking changes: add `!` after the type or scope and a `BREAKING CHANGE:` footer.
+
+Examples:
+
+```
+feat(remote-workspaces): add /remote sync command
+fix(remote-workspaces): quote paths with spaces in remote bash
+docs: list skills in README
+chore(repo): force LF line endings
+```

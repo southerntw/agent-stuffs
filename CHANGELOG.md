@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.6.0] - 2026-12-05
+
+- `setup.sh` now installs `visual-explainer` (nicobailon/visual-explainer, MIT), which adds a skill and the `visual_explainer` tool for HTML diagrams and reviews.
+
 ## [0.5.0] - 2026-12-05
 
 - `setup.sh` now installs the `unslop` skill from pstack (`cursor/plugins`, MIT).

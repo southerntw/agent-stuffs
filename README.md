@@ -44,6 +44,7 @@ Restart pi or pi-web afterwards. Pi finds resources in these directories:
 - [`vercel-labs/skills`](https://github.com/vercel-labs/skills): Vercel's `find-skills`. Finds and installs new skills.
 - [pstack](https://github.com/cursor/plugins/tree/main/pstack): Lauren Tan's skills, including `unslop`. Cuts AI tells from writing.
 - [`mitsupi`](https://github.com/mitsuhiko/agent-stuff): Armin Ronacher's package skills. Git commits, changelogs, web search, document summaries, and Python with `uv`.
+- [`visual-explainer`](https://github.com/nicobailon/visual-explainer): Nico Bailon's skill and `visual_explainer` tool. Renders diagrams, diff and plan reviews, slide decks, and data tables as HTML pages.
 
 ## Also uses
 

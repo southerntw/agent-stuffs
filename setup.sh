@@ -70,6 +70,13 @@ else
   pi install npm:pi-monet
 fi
 
+step "visual-explainer"
+if pi list 2>/dev/null | grep -q "visual-explainer"; then
+  echo "already installed"
+else
+  pi install npm:visual-explainer
+fi
+
 step "mitsupi"
 # Re-installing is safe and keeps an existing filter. pi install has no filter
 # flags, so write the filter into settings.json afterwards.

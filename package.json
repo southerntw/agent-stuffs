@@ -1,0 +1,8 @@
+{
+  "name": "agent-stuffs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal pi extensions",
+  "keywords": ["pi-package"],
+  "license": "MIT"
+}

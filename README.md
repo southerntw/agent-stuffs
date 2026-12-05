@@ -4,7 +4,17 @@ My personal [pi](https://pi.dev) package: extensions, skills, prompt templates, 
 
 Items are tuned for my workflow and environment, so expect to adjust paths, credentials, or defaults before reusing them.
 
-## Install
+## Set up a new machine
+
+[`setup.sh`](setup.sh) installs pi, pi-web, the third-party skills under [Also uses](#also-uses), and this package. It skips anything already installed, so it is safe to re-run. It works on Linux, macOS, and Git Bash on Windows.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/southerntw/agent-stuffs/main/setup.sh | bash
+# or from a clone, installing this package from the clone instead of git:
+./setup.sh --local
+```
+
+## Install only this package
 
 ```bash
 pi install git:github.com/southerntw/agent-stuffs
@@ -24,6 +34,19 @@ Restart pi or pi-web afterwards. Pi discovers resources from the conventional di
 ## Extensions
 
 - [`remote-workspaces`](extensions/remote-workspaces) - `/remote` SSH workspaces: bind a session to a host in `~/.ssh/config` and run `read`, `write`, `edit`, `bash`, `grep`, `find`, `ls` and `!` commands there, with read-only `local_*` tools for this machine. English fork of [`@arnowei/pi-remote-workspaces`](https://github.com/buptweixin/pi-remote-workspaces) (MIT).
+
+## Skills
+
+- [`resolving-merge-conflicts`](skills/resolving-merge-conflicts) - Resolve an in-progress git merge or rebase conflict by tracing each side's intent. Copied from [`mattpocock/skills`](https://github.com/mattpocock/skills) (MIT) after it was removed upstream.
+
+## Also uses
+
+These are installed from their upstream sources by `setup.sh`, so they keep receiving updates. They are not copied into this repo. If I start modifying one, it moves into this repo with attribution and its upstream install is removed.
+
+- [pi](https://pi.dev) - the coding agent.
+- [`@agegr/pi-web`](https://github.com/agegr/pi-web) - web UI for pi.
+- [`mattpocock/skills`](https://github.com/mattpocock/skills) - 24 skills, listed in `MATT_SKILLS` in `setup.sh`.
+- [`vercel-labs/skills`](https://github.com/vercel-labs/skills) - `find-skills`.
 
 ## Changelog
 

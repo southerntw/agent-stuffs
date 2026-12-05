@@ -33,17 +33,17 @@ Restart pi or pi-web afterwards. Pi finds resources in these directories:
 
 ## Extensions
 
-- [`remote-workspaces`](extensions/remote-workspaces): English fork of [`@arnowei/pi-remote-workspaces`](https://github.com/buptweixin/pi-remote-workspaces) (MIT).
-- [`mitsupi`](https://github.com/mitsuhiko/agent-stuff): Armin Ronacher's package extensions.
-- [`pi-monet`](https://www.npmjs.com/package/pi-monet): A live browser canvas for HTML design.
+- [`remote-workspaces`](extensions/remote-workspaces): English fork of [`@arnowei/pi-remote-workspaces`](https://github.com/buptweixin/pi-remote-workspaces) (MIT). Runs a session's tools on an SSH host.
+- [`mitsupi`](https://github.com/mitsuhiko/agent-stuff): Armin Ronacher's package extensions. Adds `/answer`, `/btw`, `/goal`, todos, and a patch-style `edit`.
+- [`pi-monet`](https://www.npmjs.com/package/pi-monet): A live browser canvas for HTML design. Lets the agent draft UI mockups you can view and annotate.
 
 ## Skills
 
-- [`resolving-merge-conflicts`](skills/resolving-merge-conflicts): Copied from [`mattpocock/skills`](https://github.com/mattpocock/skills) (MIT) after it was removed upstream.
-- [`mattpocock/skills`](https://github.com/mattpocock/skills): Matt Pocock's skills.
-- [`vercel-labs/skills`](https://github.com/vercel-labs/skills): Vercel's `find-skills`.
-- [pstack](https://github.com/cursor/plugins/tree/main/pstack): Lauren Tan's skills, including `unslop`.
-- [`mitsupi`](https://github.com/mitsuhiko/agent-stuff): Armin Ronacher's package skills.
+- [`resolving-merge-conflicts`](skills/resolving-merge-conflicts): Resolves git merge and rebase conflicts. Copied from [`mattpocock/skills`](https://github.com/mattpocock/skills) (MIT) after it was removed upstream.
+- [`mattpocock/skills`](https://github.com/mattpocock/skills): Matt Pocock's skills. Engineering workflows such as TDD, debugging, code review, and planning.
+- [`vercel-labs/skills`](https://github.com/vercel-labs/skills): Vercel's `find-skills`. Finds and installs new skills.
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack): Lauren Tan's skills, including `unslop`. Cuts AI tells from writing.
+- [`mitsupi`](https://github.com/mitsuhiko/agent-stuff): Armin Ronacher's package skills. Git commits, changelogs, web search, document summaries, and Python with `uv`.
 
 ## Also uses
 

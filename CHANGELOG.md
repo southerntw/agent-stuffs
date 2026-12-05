@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.0] - 2026-12-05
+
+- `setup.sh` now installs the `unslop` skill from pstack (`cursor/plugins`, MIT).
+
 ## [0.4.0] - 2026-12-05
 
 - `setup.sh` now installs `mitsupi` (mitsuhiko/agent-stuff), filtered to the extensions `answer`, `btw`, `goal`, `todos`, `unified-edit` and the skills `commit`, `librarian`, `native-web-search`, `summarize`, `update-changelog`, `uv`.

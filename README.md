@@ -1,12 +1,12 @@
-# Agent Stuffs
+# agent-stuffs
 
-My personal [pi](https://pi.dev) package: extensions, skills, prompt templates, and themes I use across machines.
+My personal [pi](https://pi.dev) package. It holds the extensions, skills, prompt templates, and themes I use across machines.
 
-Items are tuned for my workflow and environment, so expect to adjust paths, credentials, or defaults before reusing them.
+I tuned these items for my workflow and environment. Expect to adjust paths, credentials, or defaults before you reuse them.
 
 ## Set up a new machine
 
-[`setup.sh`](setup.sh) installs pi, pi-web, the third-party extensions and skills listed below, and this package. It skips anything already installed, so it is safe to re-run. It works on Linux, macOS, and Git Bash on Windows.
+[`setup.sh`](setup.sh) installs pi, pi-web, the third-party extensions and skills listed below, and this package. It skips anything already installed, so you can run it again safely. It works on Linux, macOS, and Git Bash on Windows.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/southerntw/agent-stuffs/main/setup.sh | bash
@@ -22,37 +22,38 @@ pi install git:github.com/southerntw/agent-stuffs
 pi install /path/to/agent-stuffs
 ```
 
-Restart pi or pi-web afterwards. Pi discovers resources from the conventional directories:
+Restart pi or pi-web afterwards. Pi finds resources in these directories:
 
 | Directory | Resource | Layout |
 |---|---|---|
-| [`extensions`](extensions) | Pi extensions | `name.ts`, or `name/` with `index.ts` or a `package.json` declaring `pi.extensions` |
+| [`extensions`](extensions) | Pi extensions | `name.ts`, or `name/` with `index.ts` or a `package.json` that declares `pi.extensions` |
 | `skills` | Agent skills | `name/SKILL.md` plus helper scripts |
-| `prompts` | Prompt templates (`/name`) | `name.md` |
+| `prompts` | Prompt templates, run as `/name` | `name.md` |
 | `themes` | Themes | `name.json` |
 
 ## Extensions
 
-Third-party extensions are installed from upstream by `setup.sh`, so they keep receiving updates. If I start modifying one, it moves into this repo with attribution.
+`setup.sh` installs third-party extensions from upstream, so they keep receiving updates. If I start to modify one, I move it into this repo and credit the source.
 
-- [`remote-workspaces`](extensions/remote-workspaces) - `/remote` SSH workspaces: bind a session to a host in `~/.ssh/config` and run `read`, `write`, `edit`, `bash`, `grep`, `find`, `ls` and `!` commands there, with read-only `local_*` tools for this machine. English fork of [`@arnowei/pi-remote-workspaces`](https://github.com/buptweixin/pi-remote-workspaces) (MIT).
-- [`mitsupi`](https://github.com/mitsuhiko/agent-stuff) - Armin Ronacher's package, filtered to a few extensions (`MITSUPI_EXTENSIONS` in `setup.sh`), such as `/answer`, `/btw`, and `/goal`. Its skills are listed under [Skills](#skills).
-- [`pi-monet`](https://www.npmjs.com/package/pi-monet) - live browser canvas for HTML designs: `/design <request>`, Alt+click annotations sent back to the agent, version history. Screenshots need Chrome; without it, set `BROWSER_BIN` to Edge (`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`). Local-only (`127.0.0.1`, random port); serving it behind a hosted pi-web needs a fork (fixed port, `wss://` on HTTPS, no server-side browser open) plus Cloudflare Tunnel and Access.
+- [`remote-workspaces`](extensions/remote-workspaces). The `/remote` command binds a session to a host in `~/.ssh/config`. The `read`, `write`, `edit`, `bash`, `grep`, `find`, `ls`, and `!` commands then run on that host, and read-only `local_*` tools reach this machine. It is an English fork of [`@arnowei/pi-remote-workspaces`](https://github.com/buptweixin/pi-remote-workspaces), under the MIT license.
+- [`mitsupi`](https://github.com/mitsuhiko/agent-stuff). Armin Ronacher's package. `MITSUPI_EXTENSIONS` in `setup.sh` picks which extensions load, such as `/answer`, `/btw`, and `/goal`. Its skills appear under [Skills](#skills).
+- [`pi-monet`](https://www.npmjs.com/package/pi-monet). A live browser canvas for HTML designs. `/design <request>` starts a design, Alt+click sends annotations back to the agent, and the canvas keeps a version history. Screenshots need Chrome. Without Chrome, set `BROWSER_BIN` to Edge at `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`. The canvas listens only on `127.0.0.1` with a random port. To serve it behind a hosted pi-web, you need a fork with a fixed port, `wss://` on HTTPS, and no browser opened on the server, plus Cloudflare Tunnel and Access.
 
 ## Skills
 
-Third-party skills are installed from upstream by `setup.sh`, like the extensions above.
+`setup.sh` installs third-party skills from upstream, the same way as the extensions.
 
-- [`resolving-merge-conflicts`](skills/resolving-merge-conflicts) - Resolve an in-progress git merge or rebase conflict by tracing each side's intent. Copied from [`mattpocock/skills`](https://github.com/mattpocock/skills) (MIT) after it was removed upstream.
-- [`mattpocock/skills`](https://github.com/mattpocock/skills) - 24 skills, listed in `MATT_SKILLS` in `setup.sh`.
-- [`vercel-labs/skills`](https://github.com/vercel-labs/skills) - `find-skills`.
-- [`mitsupi`](https://github.com/mitsuhiko/agent-stuff) - a few skills from the same package as the extension, listed in `MITSUPI_SKILLS` in `setup.sh`. `summarize` and `uv` need [`uv`](https://docs.astral.sh/uv/).
+- [`resolving-merge-conflicts`](skills/resolving-merge-conflicts). Resolves an in-progress git merge or rebase conflict by tracing the intent of each side. I copied it from [`mattpocock/skills`](https://github.com/mattpocock/skills), under the MIT license, after Matt Pocock removed it upstream.
+- [`mattpocock/skills`](https://github.com/mattpocock/skills). 24 skills, listed in `MATT_SKILLS` in `setup.sh`.
+- [`vercel-labs/skills`](https://github.com/vercel-labs/skills). The `find-skills` skill.
+- [pstack](https://github.com/cursor/plugins/tree/main/pstack). Lauren Tan's skills from `cursor/plugins`, listed in `PSTACK_SKILLS` in `setup.sh`. The list holds `unslop`, which cuts AI tells from writing. Run it with `/skill:unslop`.
+- [`mitsupi`](https://github.com/mitsuhiko/agent-stuff). Skills from the same package as the extension, listed in `MITSUPI_SKILLS` in `setup.sh`. The `summarize` and `uv` skills need [`uv`](https://docs.astral.sh/uv/).
 
 ## Also uses
 
-- [pi](https://pi.dev) - the coding agent.
-- [`@agegr/pi-web`](https://github.com/agegr/pi-web) - web UI for pi.
+- [pi](https://pi.dev). The coding agent this package extends.
+- [`@agegr/pi-web`](https://github.com/agegr/pi-web). A web UI for pi.
 
 ## Changelog
 
-See [`CHANGELOG.md`](CHANGELOG.md). Bump `version` in `package.json` with each entry; pi shows new entries after an update.
+See [`CHANGELOG.md`](CHANGELOG.md). Bump `version` in `package.json` with each entry. Pi shows new entries after an update.

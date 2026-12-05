@@ -21,6 +21,7 @@ MATT_SKILLS=(
   wait-what wayfinder wizard writing-for-agents
 )
 VERCEL_SKILLS=(find-skills)
+PSTACK_SKILLS=(unslop)
 
 # Resources loaded from mitsuhiko's mitsupi package; everything else in it stays off.
 # Keep in sync with "Extensions" in README.md.
@@ -58,6 +59,9 @@ npx -y skills add mattpocock/skills -g -y -s "${MATT_SKILLS[@]}"
 
 step "Skills: vercel-labs/skills"
 npx -y skills add vercel-labs/skills -g -y -s "${VERCEL_SKILLS[@]}"
+
+step "Skills: cursor/plugins (pstack)"
+npx -y skills add cursor/plugins -g -y -s "${PSTACK_SKILLS[@]}"
 
 step "pi-monet"
 if pi list 2>/dev/null | grep -q "pi-monet"; then

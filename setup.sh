@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Set up pi, pi-web, third-party skills and this package on a new machine.
+# Works on Linux, macOS and Git Bash on Windows. Safe to re-run: installed parts are skipped.
+#
+#   curl -fsSL https://raw.githubusercontent.com/southerntw/agent-stuffs/main/setup.sh | bash
+#   ./setup.sh --local    # install this package from the local clone instead of git
+set -euo pipefail
+
+PACKAGE="git:github.com/southerntw/agent-stuffs"
+if [[ "${1:-}" == "--local" ]]; then
+  PACKAGE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+fi
+
+# Third-party skills, installed from upstream so they keep receiving updates.
+# Keep in sync with "Also uses" in README.md.
+MATT_SKILLS=(
+  ask-matt code-review codebase-design diagnosing-bugs domain-modeling
+  grill-me grill-with-docs grilling handoff implement
+  improve-codebase-architecture prototype research setup-matt-pocock-skills tdd
+  teach to-questionnaire to-spec to-tickets triage
+  wait-what wayfinder wizard writing-for-agents
+)
+VERCEL_SKILLS=(find-skills)
+
+step() { printf '\n==> %s\n' "$*"; }
+have() { command -v "$1" >/dev/null 2>&1; }
+
+step "pi"
+if have pi; then
+  echo "already installed ($(pi --version 2>/dev/null || echo unknown))"
+else
+  case "$(uname -s)" in
+    MINGW* | MSYS* | CYGWIN*) powershell -NoProfile -Command "irm https://pi.dev/install.ps1 | iex" ;;
+    *) curl -fsSL https://pi.dev/install.sh | sh ;;
+  esac
+  export PATH="$HOME/.pi/agent/bin:$PATH"
+  have pi || { echo "pi not on PATH; open a new shell and re-run." >&2; exit 1; }
+fi
+
+step "pi-web"
+if have pi-web; then
+  echo "already installed"
+else
+  have npm || { echo "npm not found; install Node.js 22.19+ and re-run." >&2; exit 1; }
+  npm install -g @agegr/pi-web || {
+    echo "Global npm install failed. Fix npm's global prefix permissions (or use sudo) and re-run." >&2
+    exit 1
+  }
+fi
+
+step "Skills: mattpocock/skills"
+npx -y skills add mattpocock/skills -g -y -s "${MATT_SKILLS[@]}"
+
+step "Skills: vercel-labs/skills"
+npx -y skills add vercel-labs/skills -g -y -s "${VERCEL_SKILLS[@]}"
+
+step "agent-stuffs pi package"
+if pi list 2>/dev/null | grep -q "agent-stuffs"; then
+  echo "already installed"
+else
+  pi install "$PACKAGE"
+fi
+
+step "Done"
+echo "Restart pi / pi-web to load everything."

@@ -12,7 +12,7 @@ if [[ "${1:-}" == "--local" ]]; then
 fi
 
 # Third-party skills, installed from upstream so they keep receiving updates.
-# Keep in sync with "Also uses" in README.md.
+# Keep in sync with "Skills" in README.md.
 MATT_SKILLS=(
   ask-matt code-review codebase-design diagnosing-bugs domain-modeling
   grill-me grill-with-docs grilling handoff implement
@@ -21,6 +21,11 @@ MATT_SKILLS=(
   wait-what wayfinder wizard writing-for-agents
 )
 VERCEL_SKILLS=(find-skills)
+
+# Resources loaded from mitsuhiko's mitsupi package; everything else in it stays off.
+# Keep in sync with "Extensions" in README.md.
+MITSUPI_EXTENSIONS=(answer btw goal todos unified-edit)
+MITSUPI_SKILLS=(commit librarian native-web-search summarize update-changelog uv)
 
 step() { printf '\n==> %s\n' "$*"; }
 have() { command -v "$1" >/dev/null 2>&1; }
@@ -60,6 +65,31 @@ if pi list 2>/dev/null | grep -q "pi-monet"; then
 else
   pi install npm:pi-monet
 fi
+
+step "mitsupi"
+# Re-installing is safe and keeps an existing filter. pi install has no filter
+# flags, so write the filter into settings.json afterwards.
+pi install npm:mitsupi
+MITSUPI_EXTENSIONS="${MITSUPI_EXTENSIONS[*]}" MITSUPI_SKILLS="${MITSUPI_SKILLS[*]}" \
+SETTINGS="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}/settings.json" node -e '
+  const fs = require("fs");
+  const file = process.env.SETTINGS;
+  const settings = JSON.parse(fs.readFileSync(file, "utf8"));
+  const list = (name, dir, ext) => process.env[name].split(" ").map((n) => `${dir}/${n}${ext}`);
+  const entry = {
+    source: "npm:mitsupi",
+    extensions: list("MITSUPI_EXTENSIONS", "extensions", ".ts"),
+    skills: list("MITSUPI_SKILLS", "skills", ""),
+    prompts: [],
+    themes: [],
+  };
+  settings.packages = (settings.packages ?? []).filter(
+    (p) => (typeof p === "string" ? p : p.source) !== "npm:mitsupi",
+  );
+  settings.packages.push(entry);
+  fs.writeFileSync(file, JSON.stringify(settings, null, 2) + "\n");
+'
+echo "filtered to: ${MITSUPI_EXTENSIONS[*]} | ${MITSUPI_SKILLS[*]}"
 
 step "agent-stuffs pi package"
 if pi list 2>/dev/null | grep -q "agent-stuffs"; then

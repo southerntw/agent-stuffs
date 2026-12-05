@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.0] - 2026-12-05
+
+- `setup.sh` now installs `mitsupi` (mitsuhiko/agent-stuff), filtered to the extensions `answer`, `btw`, `goal`, `todos`, `unified-edit` and the skills `commit`, `librarian`, `native-web-search`, `summarize`, `update-changelog`, `uv`.
+- README lists third-party extensions and skills under Extensions and Skills, crediting their origin; "Also uses" now only lists pi and pi-web.
+
 ## [0.3.0] - 2026-12-05
 
 - Added `pi-monet` to "Also uses"; `setup.sh` now installs it.

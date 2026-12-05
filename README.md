@@ -47,6 +47,7 @@ These are installed from their upstream sources by `setup.sh`, so they keep rece
 - [`@agegr/pi-web`](https://github.com/agegr/pi-web) - web UI for pi.
 - [`mattpocock/skills`](https://github.com/mattpocock/skills) - 24 skills, listed in `MATT_SKILLS` in `setup.sh`.
 - [`vercel-labs/skills`](https://github.com/vercel-labs/skills) - `find-skills`.
+- [`pi-monet`](https://www.npmjs.com/package/pi-monet) - live browser canvas for HTML designs: `/design <request>`, Alt+click annotations sent back to the agent, version history. Screenshots need Chrome; without it, set `BROWSER_BIN` to Edge (`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`). Local-only (`127.0.0.1`, random port); serving it behind a hosted pi-web needs a fork (fixed port, `wss://` on HTTPS, no server-side browser open) plus Cloudflare Tunnel and Access.
 
 ## Changelog
 

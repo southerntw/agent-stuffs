@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Set up pi, pi-web, third-party skills and this package on a new machine.
+# Set up pi, pi-web, third-party skills and packages, and this package on a new machine.
 # Works on Linux, macOS and Git Bash on Windows. Safe to re-run: installed parts are skipped.
 #
 #   curl -fsSL https://raw.githubusercontent.com/southerntw/agent-stuffs/main/setup.sh | bash
@@ -53,6 +53,13 @@ npx -y skills add mattpocock/skills -g -y -s "${MATT_SKILLS[@]}"
 
 step "Skills: vercel-labs/skills"
 npx -y skills add vercel-labs/skills -g -y -s "${VERCEL_SKILLS[@]}"
+
+step "pi-monet"
+if pi list 2>/dev/null | grep -q "pi-monet"; then
+  echo "already installed"
+else
+  pi install npm:pi-monet
+fi
 
 step "agent-stuffs pi package"
 if pi list 2>/dev/null | grep -q "agent-stuffs"; then
